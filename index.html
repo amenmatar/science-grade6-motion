@@ -1,0 +1,2418 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أشكال الحركة | العلوم والحياة – الصف السادس الأساسي – أ. أمين عبدالرازق</title>
+  <style>
+    :root {
+      --bg-deep: #050816;
+      --bg-panel: #0d142b;
+      --bg-card: rgba(15, 23, 48, 0.9);
+      --border-subtle: rgba(148, 163, 184, 0.22);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+
+      /* ألوان أشكال الحركة الأربعة */
+      --color-trans: #22c55e;         /* الأخضر للحركة الانتقالية */
+      --color-trans-soft: rgba(34, 197, 94, 0.16);
+      --color-orbit: #ff4d6d;         /* الأحمر المرجاني للحركة الدائرية */
+      --color-orbit-soft: rgba(255, 77, 109, 0.16);
+      --color-rotation: #00e5ff;      /* الأزرق السماوي للحركة الدورانية */
+      --color-rotation-soft: rgba(0, 229, 255, 0.16);
+      --color-vib: #c084fc;           /* البنفسجي للحركة الاهتزازية */
+      --color-vib-soft: rgba(192, 132, 252, 0.16);
+
+      --color-sun: #ffd166;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", "Tajawal", "Segoe UI", "Tahoma", "Arial", sans-serif;
+      background: radial-gradient(circle at 50% 20%, #0f1b3d 0%, var(--bg-deep) 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* الترويسة والعنوان العربي الكبير */
+    .lesson-header {
+      background: linear-gradient(180deg, rgba(13, 20, 43, 0.96) 0%, rgba(5, 8, 22, 0.88) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .school-meta-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #e0f2fe;
+      background: rgba(14, 116, 144, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      padding: 4px 14px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .school-meta-bar .meta-sep {
+      color: rgba(148, 163, 184, 0.65);
+    }
+
+    .curriculum-badge {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      padding: 3px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .main-title {
+      font-size: clamp(1.25rem, 2.3vw, 2.05rem);
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 229, 255, 0.2);
+    }
+
+    .hl-trans { color: var(--color-trans); }
+    .hl-orb { color: var(--color-orbit); }
+    .hl-rot { color: var(--color-rotation); }
+    .hl-vib { color: var(--color-vib); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid var(--border-subtle);
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text-main);
+      padding: 7px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: rgba(51, 65, 85, 0.95);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-discover {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      border-color: rgba(251, 191, 36, 0.65);
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
+    }
+
+    .btn-discover:hover {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+
+    .btn-quiz {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      border-color: rgba(56, 189, 248, 0.6);
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35);
+    }
+
+    .btn-quiz:hover {
+      background: linear-gradient(135deg, #1d4ed8, #0369a1);
+    }
+
+    /* الحاوية الرئيسية */
+    .workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px 20px 18px;
+      max-width: 1620px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* منطقة المشهد المتحرك */
+    .stage-wrapper {
+      position: relative;
+      width: 100%;
+      height: clamp(360px, 49vh, 590px);
+      background: radial-gradient(circle at center, #0c1433 0%, #030612 100%);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    #sceneCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* طبقة التسميات العربية الدقيقة فوق المشهد */
+    .canvas-labels {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .scene-tag {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.2s ease;
+    }
+
+    .tag-sun {
+      background: rgba(255, 209, 102, 0.2);
+      border: 1.5px solid rgba(255, 209, 102, 0.75);
+      color: #fef08a;
+      font-size: 0.92rem;
+    }
+
+    .tag-earth {
+      background: rgba(15, 23, 42, 0.84);
+      border: 1.5px solid rgba(226, 232, 240, 0.65);
+      color: #ffffff;
+    }
+
+    .tag-rotation {
+      background: rgba(0, 42, 58, 0.9);
+      border: 1.5px solid var(--color-rotation);
+      color: #b8f6ff;
+    }
+
+    .tag-orbit {
+      background: rgba(65, 10, 26, 0.9);
+      border: 1.5px solid var(--color-orbit);
+      color: #ffd1dc;
+    }
+
+    .tag-trans {
+      background: rgba(6, 46, 24, 0.9);
+      border: 1.5px solid var(--color-trans);
+      color: #bbf7d0;
+    }
+
+    .tag-vib {
+      background: rgba(46, 16, 74, 0.9);
+      border: 1.5px solid var(--color-vib);
+      color: #f3e8ff;
+    }
+
+    .tag-season {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 77, 109, 0.45);
+      color: #f8fafc;
+      font-size: 0.8rem;
+    }
+
+    .tag-pole {
+      background: rgba(0, 35, 48, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      color: #a5f3fc;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+    }
+
+    /* مفتاح الألوان داخل المشهد */
+    .stage-legend {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(8, 13, 30, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 9px 13px;
+      z-index: 5;
+      max-width: 410px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .legend-swatch {
+      width: 22px;
+      height: 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .swatch-trans { background: var(--color-trans); box-shadow: 0 0 10px var(--color-trans); }
+    .swatch-orb { background: var(--color-orbit); box-shadow: 0 0 10px var(--color-orbit); }
+    .swatch-rot { background: var(--color-rotation); box-shadow: 0 0 10px var(--color-rotation); }
+    .swatch-vib { background: var(--color-vib); box-shadow: 0 0 10px var(--color-vib); }
+
+    /* عداد حي للحالة */
+    .stage-hud {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(8, 13, 30, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 9px 13px;
+      z-index: 5;
+      min-width: 220px;
+      font-size: 0.84rem;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hud-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .hud-val {
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .hud-pill {
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.8rem;
+    }
+
+    .pill-day {
+      background: rgba(250, 204, 21, 0.22);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.55);
+    }
+
+    .pill-night {
+      background: rgba(99, 102, 241, 0.25);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.55);
+    }
+
+    .inset-caption {
+      position: absolute;
+      bottom: 10px;
+      left: 14px;
+      background: rgba(0, 32, 46, 0.88);
+      border: 1px solid var(--color-rotation);
+      color: #cffafe;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* لوحة الاستكشاف التفاعلية عند الإيقاف */
+    .discovery-panel {
+      display: none;
+      background: linear-gradient(135deg, rgba(24, 34, 68, 0.96), rgba(15, 23, 42, 0.96));
+      border: 2px solid rgba(251, 191, 36, 0.65);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .discovery-panel.open {
+      display: flex;
+    }
+
+    .discovery-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .discovery-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #fde047;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .discovery-questions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .discovery-questions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .disc-q-box {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .disc-q-text {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .disc-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .disc-opt-btn {
+      font-family: inherit;
+      text-align: right;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .disc-opt-btn:hover:not(:disabled) {
+      border-color: #fbbf24;
+      background: rgba(51, 65, 85, 0.95);
+    }
+
+    .disc-opt-btn.correct {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: #22c55e;
+      color: #bbf7d0;
+    }
+
+    .disc-opt-btn.wrong {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+
+    .disc-feedback {
+      font-size: 0.84rem;
+      font-weight: 700;
+      min-height: 18px;
+    }
+
+    /* شريط التحكم بالعرض الصفي */
+    .controls-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 9px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .group-title {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-left: 2px;
+    }
+
+    .mode-btn {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.78);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn:hover {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .mode-btn.active[data-mode="both"] {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    .mode-btn.active[data-mode="translational"] {
+      background: var(--color-trans-soft);
+      border-color: var(--color-trans);
+      color: #bbf7d0;
+    }
+
+    .mode-btn.active[data-mode="revolution"] {
+      background: var(--color-orbit-soft);
+      border-color: var(--color-orbit);
+      color: #ffd1dc;
+    }
+
+    .mode-btn.active[data-mode="rotation"] {
+      background: var(--color-rotation-soft);
+      border-color: var(--color-rotation);
+      color: #aef7ff;
+    }
+
+    .mode-btn.active[data-mode="vibrational"] {
+      background: var(--color-vib-soft);
+      border-color: var(--color-vib);
+      color: #f3e8ff;
+    }
+
+    .toggle-chip {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .toggle-chip.on {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #e0f2fe;
+    }
+
+    .speed-select {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+
+    /* شبكة أشكال الحركة الأربعة */
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 1180px) {
+      .forms-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .forms-grid {
+        grid-template-columns: 1fr;
+      }
+      .stage-legend, .stage-hud {
+        font-size: 0.74rem;
+        padding: 7px 9px;
+      }
+    }
+
+    .motion-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .motion-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .motion-card.card-trans { border-color: rgba(34, 197, 94, 0.45); }
+    .motion-card.card-orbit { border-color: rgba(255, 77, 109, 0.45); }
+    .motion-card.card-rotation { border-color: rgba(0, 229, 255, 0.45); }
+    .motion-card.card-vib { border-color: rgba(192, 132, 252, 0.45); }
+
+    .motion-card.active-card.card-trans { border-color: var(--color-trans); box-shadow: 0 0 22px rgba(34, 197, 94, 0.22); }
+    .motion-card.active-card.card-orbit { border-color: var(--color-orbit); box-shadow: 0 0 22px rgba(255, 77, 109, 0.22); }
+    .motion-card.active-card.card-rotation { border-color: var(--color-rotation); box-shadow: 0 0 22px rgba(0, 229, 255, 0.22); }
+    .motion-card.active-card.card-vib { border-color: var(--color-vib); box-shadow: 0 0 22px rgba(192, 132, 252, 0.22); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .card-trans .card-title { color: var(--color-trans); }
+    .card-orbit .card-title { color: var(--color-orbit); }
+    .card-rotation .card-title { color: var(--color-rotation); }
+    .card-vib .card-title { color: var(--color-vib); }
+
+    .motion-type-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .card-trans .motion-type-badge { background: var(--color-trans-soft); color: #bbf7d0; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .card-orbit .motion-type-badge { background: var(--color-orbit-soft); color: #fecdd3; border: 1px solid rgba(255, 77, 109, 0.45); }
+    .card-rotation .motion-type-badge { background: var(--color-rotation-soft); color: #a5f3fc; border: 1px solid rgba(0, 229, 255, 0.45); }
+    .card-vib .motion-type-badge { background: var(--color-vib-soft); color: #f3e8ff; border: 1px solid rgba(192, 132, 252, 0.45); }
+
+    .card-def {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      padding: 6px 9px;
+      border-radius: 9px;
+      line-height: 1.48;
+      background: rgba(15, 23, 42, 0.72);
+    }
+
+    .card-trans .card-def { border-right: 3px solid var(--color-trans); }
+    .card-orbit .card-def { border-right: 3px solid var(--color-orbit); }
+    .card-rotation .card-def { border-right: 3px solid var(--color-rotation); }
+    .card-vib .card-def { border-right: 3px solid var(--color-vib); }
+
+    .card-examples {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .card-examples strong {
+      color: #ffffff;
+    }
+
+    .science-note-banner {
+      background: linear-gradient(90deg, rgba(0, 229, 255, 0.08) 0%, rgba(15, 23, 42, 0.94) 50%, rgba(255, 77, 109, 0.08) 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fef3c7;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .core-takeaways {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .takeaway-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.87rem;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .takeaway-pill.rot { color: #a5f3fc; border-color: rgba(0, 229, 255, 0.55); }
+    .takeaway-pill.orb { color: #fecdd3; border-color: rgba(255, 77, 109, 0.55); }
+    .takeaway-pill.trans { color: #bbf7d0; border-color: rgba(34, 197, 94, 0.55); }
+
+    .core-subnote {
+      text-align: center;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    /* نافذة تحدي أبطال الصف السادس */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .quiz-modal {
+      background: #0f172a;
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 20px;
+      max-width: 670px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 10px;
+    }
+
+    .quiz-top h2 {
+      font-size: 1.25rem;
+      color: #38bdf8;
+    }
+
+    .quiz-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .quiz-opt {
+      font-family: inherit;
+      text-align: right;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 11px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(30, 41, 59, 0.85);
+      color: #f1f5f9;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: #38bdf8;
+      background: rgba(51, 65, 85, 0.95);
+    }
+
+    .quiz-opt.correct {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: #22c55e;
+      color: #bbf7d0;
+    }
+
+    .quiz-opt.wrong {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+
+    .quiz-feedback {
+      font-weight: 700;
+      font-size: 0.95rem;
+      min-height: 24px;
+    }
+
+    .quiz-result-box {
+      display: none;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-result-box.show {
+      display: flex;
+    }
+
+    .quiz-result-score {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- الترويسة والعنوان العربي الكبير -->
+  <header class="lesson-header">
+    <div class="title-block">
+      <div class="school-meta-bar">
+        <span>🏫 مدرسة ذكور طمون الأساسية العليا</span>
+        <span class="meta-sep">|</span>
+        <span>👨‍🏫 المعلم: أ. أمين عبدالرازق</span>
+        <span class="meta-sep">|</span>
+        <span>🎓 الصف: السادس الأساسي</span>
+        <span class="meta-sep">|</span>
+        <span>📘 المبحث: العلوم والحياة</span>
+      </div>
+      <div class="curriculum-badge">
+        <span>الوحدة الثالثة: الحركة والقوة</span>
+        <span>•</span>
+        <span>الدرس الأول: الحركة (نشاط ٣ ص ٧٩–٨١: أشكال الحركة)</span>
+      </div>
+      <h1 class="main-title">
+        أشكال الحركة:
+        <span class="hl-trans">الانتقالية</span>،
+        <span class="hl-orb">الدائرية</span>،
+        <span class="hl-rot">الدورانية</span>،
+        و<span class="hl-vib">الاهتزازية</span>
+        <span style="font-size: 0.72em; color: #e2e8f0;">(مع حركتي الأرض)</span>
+      </h1>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-discover" id="discoverBtn">🔎 أوقف واسأل الطلاب</button>
+      <button class="btn btn-quiz" id="openQuizBtn">🎯 تحدي أبطال الصف السادس</button>
+      <button class="btn" id="fullscreenBtn">⛶ ملء الشاشة</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- مشهد المحاكاة التفاعلي -->
+    <section class="stage-wrapper" id="stageWrapper">
+      <canvas id="sceneCanvas"></canvas>
+
+      <!-- تسميات عربية دقيقة متحركة مع الأجسام -->
+      <div class="canvas-labels" id="canvasLabels">
+        <div class="scene-tag tag-sun" id="lblSun">☀️ الشمس</div>
+        <div class="scene-tag tag-earth" id="lblEarth">🌍 الأرض</div>
+        <div class="scene-tag tag-rotation" id="lblRotArrow">↻ دوران الأرض حول محورها (حركة دورانية)</div>
+        <div class="scene-tag tag-orbit" id="lblOrbArrow">➔ حركة الأرض حول الشمس (تُدرَس بصورة مبسطة كحركة دائرية)</div>
+        <div class="scene-tag tag-pole" id="lblNorthPole">محور مائل (٢٣.٥°) يمرّ بالأرض</div>
+        <div class="scene-tag tag-season" id="lblWinter">❄️ الشتاء</div>
+        <div class="scene-tag tag-season" id="lblSpring">🌸 الربيع</div>
+        <div class="scene-tag tag-season" id="lblSummer">☀️ الصيف</div>
+        <div class="scene-tag tag-season" id="lblAutumn">🍂 الخريف</div>
+
+        <!-- تسميات الحركة الانتقالية والاهتزازية والمروحة -->
+        <div class="scene-tag tag-trans" id="lblTransMain">🚗 مثال ١: انتقال الجسم نفسه من الموقع (أ) إلى الموقع (ب)</div>
+        <div class="scene-tag tag-trans" id="lblPosA">الموقع السابق (أ)</div>
+        <div class="scene-tag tag-trans" id="lblCarNow">موقع الجسم الآن</div>
+        <div class="scene-tag tag-trans" id="lblPosB">الهدف (ب)</div>
+        <div class="scene-tag tag-trans" id="lblTransCurve">🏀 مثال ٢: انتقال الكرة نفسها في مسار منحنٍ نحو السلة</div>
+        <div class="scene-tag tag-rotation" id="lblFan">🌀 مثال ٢: دوران المروحة حول محور يمرّ بمركزها ↻</div>
+        <div class="scene-tag tag-vib" id="lblPendulum">🕰️ مثال ١: حركة البندول ذهاباً وإياباً حول موضع الاتزان ⇄</div>
+        <div class="scene-tag tag-vib" id="lblString">🎸 مثال ٢: اهتزاز وتر مشدود حول موضع الاتزان</div>
+      </div>
+
+      <!-- مفتاح الألوان داخل المشهد -->
+      <div class="stage-legend" id="stageLegend"></div>
+
+      <!-- لوحة البيانات الحية -->
+      <div class="stage-hud" id="stageHud"></div>
+
+      <div class="inset-caption" id="insetCaption">🔍 عدسة مكبّرة: دوران الأرض حول محور يمرّ بها</div>
+    </section>
+
+    <!-- لوحة الاستكشاف عند الإيقاف -->
+    <section class="discovery-panel" id="discoveryPanel">
+      <div class="discovery-header">
+        <div class="discovery-title" id="discoveryTitle">🔎 محطة الاكتشاف: أوقفنا المحاكاة عند هذا الموضع — لنلاحظ معاً!</div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn" id="resumeFromDiscBtn">▶️ استئناف الحركة</button>
+          <button class="btn" id="closeDiscBtn">✕ إغلاق</button>
+        </div>
+      </div>
+      <div class="discovery-questions-grid" id="discoveryQuestionsGrid"></div>
+    </section>
+
+    <!-- أزرار التحكم للحصة -->
+    <section class="controls-bar">
+      <div class="control-group">
+        <span class="group-title">اختر المشهد:</span>
+        <button class="mode-btn active" data-mode="both">🌍 حركتا الأرض معاً</button>
+        <button class="mode-btn" data-mode="translational">🟢 ١. الانتقالية</button>
+        <button class="mode-btn" data-mode="revolution">🔴 ٢. حركة الأرض حول الشمس</button>
+        <button class="mode-btn" data-mode="rotation">🔵 ٣. الدورانية</button>
+        <button class="mode-btn" data-mode="vibrational">🟣 ٤. الاهتزازية</button>
+      </div>
+
+      <div class="control-group">
+        <button class="btn" id="playPauseBtn">⏸️ إيقاف مؤقت</button>
+        <button class="btn" id="resetBtn">🔄 إعادة</button>
+        <label class="group-title" for="speedSelect">السرعة:</label>
+        <select class="speed-select" id="speedSelect">
+          <option value="0.45">بطيئة</option>
+          <option value="1" selected>متوسطة</option>
+          <option value="2">سريعة</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <button class="toggle-chip on" id="toggleLabelsBtn">🏷️ التسميات (أخفِها للاكتشاف)</button>
+        <button class="toggle-chip on" id="toggleInsetBtn">🔍 العدسة المكبّرة</button>
+        <button class="toggle-chip on" id="toggleSeasonsBtn">🗓️ الفصول</button>
+      </div>
+    </section>
+
+    <!-- بطاقات أشكال الحركة الأربعة بأمثلتها (انقر على أي بطاقة لعرضها) -->
+    <section class="forms-grid" id="formsGrid">
+      <article class="motion-card card-trans" data-target="translational">
+        <div class="card-header">
+          <h2 class="card-title">🟢 ١. الحركة الانتقالية</h2>
+          <span class="motion-type-badge">انتقال من موقع لآخر ➔</span>
+        </div>
+        <div class="card-def">
+          <strong>انتقال الجسم من موقع إلى آخر</strong> على مسار مستقيم أو منحنٍ، بحيث يتغيّر موضع الجسم نفسه.
+        </div>
+        <div class="card-examples">
+          <strong>أمثلة:</strong> حركة سيارة على شارع مستقيم، القطار على السكة، أو رمي كرة نحو السلة.
+        </div>
+      </article>
+
+      <article class="motion-card card-orbit" data-target="revolution">
+        <div class="card-header">
+          <h2 class="card-title">🔴 ٢. الحركة الدائرية (وحركة الأرض حول الشمس)</h2>
+          <span class="motion-type-badge">مسار دائري حول مركز ➔</span>
+        </div>
+        <div class="card-def">
+          <strong>الحركة الدائرية:</strong> وصف لمسار دائري حول مركز.<br />
+          وتتحرك الأرض حول الشمس في <strong>مدار إهليلجي قريب من الدائرة</strong>، وتُدرَس حركتها هنا بصورة مبسطة على أنها <strong>حركة دائرية</strong>.
+        </div>
+        <div class="card-examples">
+          <strong>الفصول الأربعة:</strong> تنتج عن <strong>ميل محور الأرض وثبات اتجاه ميله تقريباً</strong> أثناء دورانها حول الشمس، مما يغيّر زاوية سقوط أشعة الشمس وطول النهار خلال السنة.
+        </div>
+      </article>
+
+      <article class="motion-card card-rotation" data-target="rotation">
+        <div class="card-header">
+          <h2 class="card-title">🔵 ٣. الحركة الدورانية</h2>
+          <span class="motion-type-badge">حول محور يمرّ به ↻</span>
+        </div>
+        <div class="card-def">
+          <strong>حركة الجسم حول محور يمرّ به</strong>، بحيث تدور نقاطه حول هذا المحور (وقد يجمع الجسم بين الدوران والانتقال معاً كعجلة الدراجة أو الأرض).
+        </div>
+        <div class="card-examples">
+          <strong>أمثلة:</strong> <strong>دوران الأرض حول محورها</strong> (ينتج الليل والنهار)، دوران المروحة، أو عجلة الدراجة.
+        </div>
+      </article>
+
+      <article class="motion-card card-vib" data-target="vibrational">
+        <div class="card-header">
+          <h2 class="card-title">🟣 ٤. الحركة الاهتزازية</h2>
+          <span class="motion-type-badge">ذهاباً وإياباً ⇄</span>
+        </div>
+        <div class="card-def">
+          <strong>حركة الجسم ذهاباً وإياباً حول موضع الاتزان بصورة متكررة.</strong>
+        </div>
+        <div class="card-examples">
+          <strong>أمثلة:</strong> حركة البندول (رقاص الساعة)، الأرجوحة، أو اهتزاز وتر مشدود / مسطرة مرنة.
+        </div>
+      </article>
+    </section>
+
+    <!-- خلاصة الصف السادس -->
+    <section class="science-note-banner">
+      <div class="core-takeaways">
+        <span>🎯 <strong>الرسالة العلمية الأساسية لطلبة الصف السادس:</strong></span>
+        <span class="takeaway-pill rot">🔵 الحركة الدورانية: دوران الجسم حول محور يمرّ به</span>
+        <span class="takeaway-pill orb">🔴 الحركة الدائرية: وصف لمسار دائري حول مركز</span>
+        <span class="takeaway-pill trans">🟢 الحركة الانتقالية: انتقال الجسم من موقع إلى آخر</span>
+      </div>
+      <div class="core-subnote">
+        دوران الأرض حول نفسها <strong>حركة دورانية</strong> (٢٤ ساعة ← الليل والنهار)، وحركتها حول الشمس في <strong>مدار إهليلجي قريب من الدائرة</strong> تُدرَس مبسطةً كحركة دائرية، بينما تنتج <strong>الفصول الأربعة</strong> عن <strong>ميل محور الأرض وثبات اتجاه ميله تقريباً</strong> أثناء حركتها حول الشمس.
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة تحدي الطلاب -->
+  <div class="modal-backdrop" id="quizModal">
+    <div class="quiz-modal">
+      <div class="quiz-top">
+        <h2>🎯 تحدي أبطال الصف السادس – أشكال الحركة</h2>
+        <button class="btn" id="closeQuizBtn">✕ إغلاق</button>
+      </div>
+      <div class="quiz-question" id="quizQuestion"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="quiz-result-box" id="quizResultBox">
+        <div class="quiz-result-score" id="quizResultScore"></div>
+        <div id="quizResultMsg" style="font-weight: 700; color: #e2e8f0;"></div>
+      </div>
+      <div class="quiz-footer">
+        <span id="quizScore" style="font-weight: 700; color: #94a3b8;">النتيجة: ٠ / ٧</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn btn-discover" id="retryQuizBtn" style="display: none;">🔄 إعادة المحاولة</button>
+          <button class="btn btn-quiz" id="nextQuestionBtn" style="display: none;">السؤال التالي ⬅️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("sceneCanvas");
+      const ctx = canvas.getContext("2d");
+      const stageWrapper = document.getElementById("stageWrapper");
+
+      // عناصر التسميات
+      const lblSun = document.getElementById("lblSun");
+      const lblEarth = document.getElementById("lblEarth");
+      const lblRotArrow = document.getElementById("lblRotArrow");
+      const lblOrbArrow = document.getElementById("lblOrbArrow");
+      const lblNorthPole = document.getElementById("lblNorthPole");
+      const lblWinter = document.getElementById("lblWinter");
+      const lblSpring = document.getElementById("lblSpring");
+      const lblSummer = document.getElementById("lblSummer");
+      const lblAutumn = document.getElementById("lblAutumn");
+      const lblTransMain = document.getElementById("lblTransMain");
+      const lblPosA = document.getElementById("lblPosA");
+      const lblCarNow = document.getElementById("lblCarNow");
+      const lblPosB = document.getElementById("lblPosB");
+      const lblTransCurve = document.getElementById("lblTransCurve");
+      const lblFan = document.getElementById("lblFan");
+      const lblPendulum = document.getElementById("lblPendulum");
+      const lblString = document.getElementById("lblString");
+
+      const stageLegend = document.getElementById("stageLegend");
+      const stageHud = document.getElementById("stageHud");
+      const insetCaption = document.getElementById("insetCaption");
+
+      // لوحة الاكتشاف
+      const discoverBtn = document.getElementById("discoverBtn");
+      const discoveryPanel = document.getElementById("discoveryPanel");
+      const discoveryTitle = document.getElementById("discoveryTitle");
+      const discoveryQuestionsGrid = document.getElementById("discoveryQuestionsGrid");
+      const resumeFromDiscBtn = document.getElementById("resumeFromDiscBtn");
+      const closeDiscBtn = document.getElementById("closeDiscBtn");
+
+      // أزرار التحكم وبطاقات الأشكال
+      const modeButtons = document.querySelectorAll(".mode-btn");
+      const motionCards = document.querySelectorAll(".motion-card");
+      const playPauseBtn = document.getElementById("playPauseBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const speedSelect = document.getElementById("speedSelect");
+      const toggleLabelsBtn = document.getElementById("toggleLabelsBtn");
+      const toggleInsetBtn = document.getElementById("toggleInsetBtn");
+      const toggleSeasonsBtn = document.getElementById("toggleSeasonsBtn");
+      const fullscreenBtn = document.getElementById("fullscreenBtn");
+
+      const state = {
+        mode: "both", // 'both' | 'translational' | 'revolution' | 'rotation' | 'vibrational'
+        playing: true,
+        speed: 1,
+        showLabels: true,
+        showInset: true,
+        showSeasons: true,
+        orbitAngle: -Math.PI * 0.18,
+        spinAngle: 0,
+        simTime: 0,
+        totalSpins: 0,
+        lastTime: performance.now(),
+        width: 1000,
+        height: 500,
+        dpr: Math.min(window.devicePixelRatio || 1, 2)
+      };
+
+      const AXIAL_TILT = (23.5 * Math.PI) / 180;
+      const COLOR_TRANS = "#22c55e";
+      const COLOR_ORB = "#ff4d6d";
+      const COLOR_ROT = "#00e5ff";
+      const COLOR_VIB = "#c084fc";
+
+      const stars = Array.from({ length: 130 }, (_, i) => ({
+        rx: ((i * 73 + 19) % 1000) / 1000,
+        ry: ((i * 137 + 43) % 1000) / 1000,
+        size: i % 3 === 0 ? 1.8 : i % 2 === 0 ? 1.2 : 0.8,
+        phase: i * 0.7
+      }));
+
+      function toArabicDigits(num) {
+        return String(num).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+      }
+
+      function resizeCanvas() {
+        const rect = stageWrapper.getBoundingClientRect();
+        state.width = Math.max(320, rect.width);
+        state.height = Math.max(280, rect.height);
+        state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(state.width * state.dpr);
+        canvas.height = Math.floor(state.height * state.dpr);
+      }
+
+      new ResizeObserver(resizeCanvas).observe(stageWrapper);
+      resizeCanvas();
+
+      function hideAllLabels() {
+        [
+          lblSun, lblEarth, lblRotArrow, lblOrbArrow, lblNorthPole,
+          lblWinter, lblSpring, lblSummer, lblAutumn,
+          lblTransMain, lblPosA, lblCarNow, lblPosB, lblTransCurve,
+          lblFan, lblPendulum, lblString
+        ].forEach((el) => { el.style.opacity = "0"; });
+      }
+
+      function placeLabel(el, x, y, visible) {
+        if (!visible || !state.showLabels) {
+          el.style.opacity = "0";
+          return;
+        }
+        const padX = 100;
+        const padY = 22;
+        const clampedX = Math.max(padX, Math.min(state.width - padX, x));
+        const clampedY = Math.max(padY, Math.min(state.height - padY, y));
+        el.style.opacity = "1";
+        el.style.left = `${clampedX}px`;
+        el.style.top = `${clampedY}px`;
+      }
+
+      function drawArrowHead(x, y, angle, size, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(size * 1.15, 0);
+        ctx.lineTo(-size * 0.7, -size * 0.68);
+        ctx.lineTo(-size * 0.35, 0);
+        ctx.lineTo(-size * 0.7, size * 0.68);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawSun(cx, cy, radius) {
+        ctx.save();
+        const outerGlow = ctx.createRadialGradient(cx, cy, radius * 0.4, cx, cy, radius * 2.8);
+        outerGlow.addColorStop(0, "rgba(255, 224, 102, 0.85)");
+        outerGlow.addColorStop(0.35, "rgba(255, 166, 43, 0.32)");
+        outerGlow.addColorStop(1, "rgba(255, 120, 0, 0)");
+        ctx.fillStyle = outerGlow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 2.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        const rayTime = performance.now() * 0.0005;
+        ctx.strokeStyle = "rgba(255, 214, 102, 0.28)";
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 12; i++) {
+          const a = rayTime + (i * Math.PI * 2) / 12;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * radius * 1.1, cy + Math.sin(a) * radius * 1.1);
+          ctx.lineTo(cx + Math.cos(a) * radius * 1.55, cy + Math.sin(a) * radius * 1.55);
+          ctx.stroke();
+        }
+
+        const sunGrad = ctx.createRadialGradient(cx - radius * 0.25, cy - radius * 0.25, radius * 0.1, cx, cy, radius);
+        sunGrad.addColorStop(0, "#fff7cc");
+        sunGrad.addColorStop(0.45, "#ffd166");
+        sunGrad.addColorStop(1, "#f77f00");
+        ctx.fillStyle = sunGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawEarthSystem(ex, ey, radius, lightAngle, spinAngle, options = {}) {
+        const {
+          showRotationArrow = true,
+          showAxis = true,
+          arrowScale = 1,
+          showObserver = true
+        } = options;
+
+        ctx.save();
+
+        if (showAxis) {
+          ctx.save();
+          ctx.translate(ex, ey);
+          ctx.rotate(AXIAL_TILT);
+          ctx.strokeStyle = "rgba(0, 229, 255, 0.8)";
+          ctx.lineWidth = Math.max(2, radius * 0.055);
+          ctx.setLineDash([6, 5]);
+          ctx.beginPath();
+          ctx.moveTo(0, -radius * 1.55);
+          ctx.lineTo(0, radius * 1.55);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.restore();
+        }
+
+        if (showRotationArrow) {
+          ctx.save();
+          ctx.translate(ex, ey);
+          ctx.rotate(AXIAL_TILT);
+          ctx.strokeStyle = "rgba(0, 229, 255, 0.35)";
+          ctx.lineWidth = 3.2 * arrowScale;
+          ctx.setLineDash([5, 5]);
+          ctx.beginPath();
+          ctx.ellipse(0, radius * 0.08, radius * 1.48, radius * 0.44, 0, Math.PI, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(ex, ey, radius, 0, Math.PI * 2);
+        ctx.clip();
+
+        const oceanGrad = ctx.createRadialGradient(ex - radius * 0.3, ey - radius * 0.3, radius * 0.1, ex, ey, radius);
+        oceanGrad.addColorStop(0, "#38bdf8");
+        oceanGrad.addColorStop(0.65, "#0284c7");
+        oceanGrad.addColorStop(1, "#0c4a6e");
+        ctx.fillStyle = oceanGrad;
+        ctx.fillRect(ex - radius, ey - radius, radius * 2, radius * 2);
+
+        ctx.save();
+        ctx.translate(ex, ey);
+        ctx.rotate(AXIAL_TILT);
+
+        const period = radius * 3.4;
+        const offset = ((spinAngle / (Math.PI * 2)) % 1) * period;
+
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+        ctx.lineWidth = 1;
+        for (let i = -2; i <= 3; i++) {
+          const gx = ((i * (period / 4) + offset) % period) - period / 2;
+          ctx.beginPath();
+          ctx.ellipse(gx * 0.55, 0, Math.max(2, radius * 0.25), radius, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        const continents = [
+          { base: 0.0, y: -0.18, rx: 0.34, ry: 0.28 },
+          { base: 0.25, y: 0.22, rx: 0.24, ry: 0.26 },
+          { base: 0.56, y: -0.05, rx: 0.38, ry: 0.32 },
+          { base: 0.82, y: 0.25, rx: 0.22, ry: 0.2 }
+        ];
+
+        ctx.fillStyle = "#22c55e";
+        continents.forEach((c) => {
+          for (let wrap = -1; wrap <= 1; wrap++) {
+            const cxPos = (((c.base * period + offset) % period) + wrap * period) - period * 0.5;
+            if (Math.abs(cxPos) < radius * 1.4) {
+              ctx.beginPath();
+              ctx.ellipse(cxPos, c.y * radius, c.rx * radius, c.ry * radius, 0.25, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        });
+
+        ctx.fillStyle = "rgba(241, 245, 249, 0.85)";
+        ctx.beginPath();
+        ctx.ellipse(0, -radius * 0.92, radius * 0.55, radius * 0.16, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (showObserver) {
+          const obsPhase = spinAngle % (Math.PI * 2);
+          const obsX = Math.sin(obsPhase) * radius * 0.86;
+          if (Math.cos(obsPhase) >= 0) {
+            ctx.fillStyle = "#fde047";
+            ctx.strokeStyle = "#0f172a";
+            ctx.lineWidth = Math.max(1.5, radius * 0.04);
+            ctx.beginPath();
+            ctx.arc(obsX, 0, Math.max(3.5, radius * 0.11), 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(ex, ey);
+        ctx.rotate(lightAngle);
+        const shadowGrad = ctx.createLinearGradient(radius * 0.5, 0, -radius * 0.85, 0);
+        shadowGrad.addColorStop(0, "rgba(255, 250, 210, 0.14)");
+        shadowGrad.addColorStop(0.42, "rgba(2, 6, 23, 0.05)");
+        shadowGrad.addColorStop(0.58, "rgba(2, 6, 23, 0.72)");
+        shadowGrad.addColorStop(1, "rgba(2, 6, 23, 0.90)");
+        ctx.fillStyle = shadowGrad;
+        ctx.fillRect(-radius * 1.1, -radius * 1.1, radius * 2.2, radius * 2.2);
+        ctx.restore();
+
+        ctx.restore();
+
+        ctx.strokeStyle = "rgba(125, 211, 252, 0.65)";
+        ctx.lineWidth = Math.max(1.5, radius * 0.045);
+        ctx.beginPath();
+        ctx.arc(ex, ey, radius, 0, Math.PI * 2);
+        ctx.stroke();
+
+        if (showRotationArrow) {
+          ctx.save();
+          ctx.translate(ex, ey);
+          ctx.rotate(AXIAL_TILT);
+          ctx.shadowColor = COLOR_ROT;
+          ctx.shadowBlur = 12;
+          ctx.strokeStyle = COLOR_ROT;
+          ctx.lineWidth = 4.5 * arrowScale;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.ellipse(0, radius * 0.08, radius * 1.48, radius * 0.44, 0, 0.15, Math.PI - 0.15);
+          ctx.stroke();
+
+          const tipAngle = 0.12;
+          const tipX = radius * 1.48 * Math.cos(tipAngle);
+          const tipY = radius * 0.08 + radius * 0.44 * Math.sin(tipAngle);
+          drawArrowHead(tipX, tipY, -0.58, 9.5 * arrowScale, COLOR_ROT);
+
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = COLOR_ROT;
+          ctx.beginPath();
+          ctx.arc(0, -radius * 1.55, 3.5 * arrowScale, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      function drawOrbitPath(cx, cy, rx, ry, earthAngle) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(255, 77, 109, 0.48)";
+        ctx.lineWidth = 3;
+        ctx.setLineDash([10, 7]);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const trailSpan = 0.65;
+        const steps = 28;
+        for (let i = 0; i < steps; i++) {
+          const t0 = earthAngle + (i / steps) * trailSpan;
+          const t1 = earthAngle + ((i + 1) / steps) * trailSpan;
+          const alpha = (1 - i / steps) * 0.85;
+          ctx.strokeStyle = `rgba(255, 77, 109, ${alpha})`;
+          ctx.lineWidth = 5 * (1 - i / steps) + 1.5;
+          ctx.beginPath();
+          ctx.moveTo(cx + rx * Math.cos(t0), cy + ry * Math.sin(t0));
+          ctx.lineTo(cx + rx * Math.cos(t1), cy + ry * Math.sin(t1));
+          ctx.stroke();
+        }
+
+        [-Math.PI * 0.25, -Math.PI * 0.75, Math.PI * 0.75, Math.PI * 0.25].forEach((a) => {
+          const ax = cx + rx * Math.cos(a);
+          const ay = cy + ry * Math.sin(a);
+          const tang = Math.atan2(-ry * Math.cos(a), rx * Math.sin(a));
+          ctx.save();
+          ctx.shadowColor = COLOR_ORB;
+          ctx.shadowBlur = 10;
+          drawArrowHead(ax, ay, tang, 11, COLOR_ORB);
+          ctx.restore();
+        });
+
+        const leadStart = earthAngle - 0.14;
+        const leadEnd = earthAngle - 0.36;
+        ctx.save();
+        ctx.shadowColor = COLOR_ORB;
+        ctx.shadowBlur = 14;
+        ctx.strokeStyle = COLOR_ORB;
+        ctx.lineWidth = 5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        for (let s = 0; s <= 12; s++) {
+          const ang = leadStart + ((leadEnd - leadStart) * s) / 12;
+          const px = cx + rx * Math.cos(ang);
+          const py = cy + ry * Math.sin(ang);
+          if (s === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        const tipX = cx + rx * Math.cos(leadEnd);
+        const tipY = cy + ry * Math.sin(leadEnd);
+        const tipTang = Math.atan2(-ry * Math.cos(leadEnd), rx * Math.sin(leadEnd));
+        drawArrowHead(tipX, tipY, tipTang, 12.5, COLOR_ORB);
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function drawInsetLens(earthLightAngle) {
+        if (!state.showInset || state.mode !== "both") {
+          insetCaption.style.display = "none";
+          return;
+        }
+        insetCaption.style.display = "block";
+
+        const insetRadius = Math.min(state.width, state.height) * 0.15;
+        const cx = 18 + insetRadius;
+        const cy = state.height - 46 - insetRadius;
+
+        ctx.save();
+        ctx.fillStyle = "rgba(4, 12, 28, 0.94)";
+        ctx.strokeStyle = COLOR_ROT;
+        ctx.lineWidth = 2.5;
+        ctx.shadowColor = "rgba(0, 229, 255, 0.35)";
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.arc(cx, cy, insetRadius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, insetRadius - 2, 0, Math.PI * 2);
+        ctx.clip();
+
+        drawEarthSystem(cx, cy, insetRadius * 0.48, earthLightAngle, state.spinAngle, {
+          showRotationArrow: true,
+          showAxis: true,
+          arrowScale: 0.95,
+          showObserver: true
+        });
+        ctx.restore();
+
+        insetCaption.style.left = `${Math.max(12, cx - 125)}px`;
+        insetCaption.style.bottom = "10px";
+        ctx.restore();
+      }
+
+      // رسم سيارة (شبح الموقع السابق أو السيارة الفعلية) لإبراز انتقال الجسم نفسه
+      function drawCarShape(x, y, wheelAngle, isGhost = false) {
+        ctx.save();
+        ctx.translate(x, y);
+        if (isGhost) {
+          ctx.strokeStyle = "rgba(74, 222, 128, 0.55)";
+          ctx.fillStyle = "rgba(34, 197, 94, 0.12)";
+          ctx.setLineDash([4, 3]);
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(-38, -16, 76, 22, 7);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.roundRect(-22, -30, 42, 16, 6);
+          ctx.fill();
+          ctx.stroke();
+          [-22, 22].forEach((wx) => {
+            ctx.beginPath();
+            ctx.arc(wx, 8, 10, 0, Math.PI * 2);
+            ctx.stroke();
+          });
+          ctx.setLineDash([]);
+        } else {
+          ctx.fillStyle = "#22c55e";
+          ctx.beginPath();
+          ctx.roundRect(-38, -16, 76, 22, 7);
+          ctx.fill();
+          ctx.fillStyle = "#4ade80";
+          ctx.beginPath();
+          ctx.roundRect(-22, -30, 42, 16, 6);
+          ctx.fill();
+          ctx.fillStyle = "#bae6fd";
+          ctx.beginPath();
+          ctx.roundRect(-16, -27, 30, 11, 3);
+          ctx.fill();
+          ctx.fillStyle = "#fef08a";
+          ctx.beginPath();
+          ctx.arc(36, -6, 4, 0, Math.PI * 2);
+          ctx.fill();
+          [-22, 22].forEach((wx) => {
+            ctx.fillStyle = "#0f172a";
+            ctx.beginPath();
+            ctx.arc(wx, 8, 10, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "#94a3b8";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(wx + Math.cos(wheelAngle) * 6, 8 + Math.sin(wheelAngle) * 6);
+            ctx.lineTo(wx - Math.cos(wheelAngle) * 6, 8 - Math.sin(wheelAngle) * 6);
+            ctx.stroke();
+          });
+          // مركز كتلة السيارة لإظهار انتقاله من أ إلى موضعه الحالي
+          ctx.fillStyle = "#fde047";
+          ctx.beginPath();
+          ctx.arc(0, -6, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawTranslationalScene(w, h) {
+        insetCaption.style.display = "none";
+
+        const roadY = h * 0.74;
+        const startX = w * 0.16;
+        const endX = w * 0.84;
+        const trackLen = endX - startX;
+
+        ctx.save();
+        ctx.fillStyle = "rgba(30, 41, 59, 0.9)";
+        ctx.fillRect(startX - 55, roadY - 22, trackLen + 110, 48);
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.4)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(startX - 55, roadY - 22, trackLen + 110, 48);
+
+        ctx.strokeStyle = "rgba(253, 224, 71, 0.45)";
+        ctx.setLineDash([18, 14]);
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(startX - 35, roadY + 2);
+        ctx.lineTo(endX + 35, roadY + 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const progress = (state.simTime * 0.22) % 1;
+        const carX = startX + progress * (trackLen - 10);
+        const carY = roadY - 12;
+
+        // أثر الموقع السابق (أ) ليقارن الطالب أين كان الجسم وأين أصبح الآن
+        drawCarShape(startX, carY, 0, true);
+
+        // خط إزاحة واضح يربط مركز الجسم عند (أ) بمركزه الحالي
+        ctx.strokeStyle = COLOR_TRANS;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(startX, carY - 6);
+        ctx.lineTo(Math.max(startX + 4, carX - 8), carY - 6);
+        ctx.stroke();
+        if (carX - startX > 22) {
+          drawArrowHead(carX - 42, carY - 6, 0, 9, COLOR_TRANS);
+        }
+
+        // السيارة الفعلية في موقعها الحالي
+        drawCarShape(carX, carY, progress * Math.PI * 12, false);
+
+        // علم الهدف (ب)
+        ctx.strokeStyle = "#f8fafc";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(endX + 32, roadY + 12);
+        ctx.lineTo(endX + 32, roadY - 46);
+        ctx.stroke();
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.moveTo(endX + 32, roadY - 46);
+        ctx.lineTo(endX + 10, roadY - 37);
+        ctx.lineTo(endX + 32, roadY - 28);
+        ctx.closePath();
+        ctx.fill();
+
+        // مثال ٢: كرة سلة تنتقل نفسها من نقطة البداية إلى السلة في مسار منحنٍ
+        const bx0 = w * 0.34;
+        const bx1 = w * 0.66;
+        const byBase = h * 0.42;
+        const arcHeight = h * 0.21;
+
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(bx1 + 14, byBase - 46);
+        ctx.lineTo(bx1 + 14, byBase + 10);
+        ctx.stroke();
+        ctx.strokeStyle = "#f97316";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.ellipse(bx1, byBase - 14, 15, 5, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // موقع البداية للكرة (شبح متقطع)
+        ctx.strokeStyle = "rgba(249, 115, 22, 0.55)";
+        ctx.fillStyle = "rgba(249, 115, 22, 0.14)";
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(bx0, byBase, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const ballU = (state.simTime * 0.36) % 1;
+        // رسم المسار المنحني المقطوع حتى الآن باللون الأخضر
+        ctx.strokeStyle = "rgba(34, 197, 94, 0.85)";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        const steps = 28;
+        for (let s = 0; s <= Math.floor(ballU * steps); s++) {
+          const u = s / steps;
+          const px = bx0 + u * (bx1 - bx0);
+          const py = byBase - Math.sin(u * Math.PI) * arcHeight - u * 14;
+          if (s === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        const ballX = bx0 + ballU * (bx1 - bx0);
+        const ballY = byBase - Math.sin(ballU * Math.PI) * arcHeight - ballU * 14;
+        ctx.fillStyle = "#f97316";
+        ctx.beginPath();
+        ctx.arc(ballX, ballY, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#7c2d12";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.restore();
+
+        placeLabel(lblTransMain, w * 0.5, roadY - 72, true);
+        placeLabel(lblPosA, startX, roadY + 44, true);
+        placeLabel(lblCarNow, carX, carY - 46, true);
+        placeLabel(lblPosB, endX + 20, roadY + 44, true);
+        placeLabel(lblTransCurve, w * 0.5, byBase - arcHeight - 28, true);
+
+        return { progress, ballU };
+      }
+
+      function drawSpinningFan(cx, cy, radius, angle) {
+        ctx.save();
+        ctx.fillStyle = "rgba(4, 14, 32, 0.85)";
+        ctx.strokeStyle = "rgba(0, 229, 255, 0.55)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 1.48, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+        for (let i = 0; i < 4; i++) {
+          ctx.rotate(Math.PI / 2);
+          ctx.fillStyle = "rgba(56, 189, 248, 0.82)";
+          ctx.strokeStyle = "#e0f2fe";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.ellipse(radius * 0.54, 0, radius * 0.44, radius * 0.17, 0.15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.strokeStyle = COLOR_ROT;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 0.16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.shadowColor = COLOR_ROT;
+        ctx.shadowBlur = 10;
+        ctx.strokeStyle = COLOR_ROT;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 1.15, -Math.PI * 0.8, -Math.PI * 0.12);
+        ctx.stroke();
+        const tipA = -Math.PI * 0.12;
+        drawArrowHead(
+          cx + radius * 1.15 * Math.cos(tipA),
+          cy + radius * 1.15 * Math.sin(tipA),
+          tipA + Math.PI / 2,
+          9,
+          COLOR_ROT
+        );
+        ctx.restore();
+      }
+
+      function drawVibrationalScene(w, h) {
+        insetCaption.style.display = "none";
+
+        const px = w * 0.34;
+        const py = h * 0.17;
+        const ropeLen = Math.min(w * 0.22, h * 0.48);
+        const maxSwing = 0.48;
+        const swingAngle = maxSwing * Math.sin(state.simTime * 2.7);
+        const bobX = px + Math.sin(swingAngle) * ropeLen;
+        const bobY = py + Math.cos(swingAngle) * ropeLen;
+
+        ctx.save();
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(px - 60, py);
+        ctx.lineTo(px + 60, py);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+        ctx.setLineDash([6, 6]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(px, py + ropeLen + 36);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const arcR = ropeLen + 34;
+        ctx.shadowColor = COLOR_VIB;
+        ctx.shadowBlur = 10;
+        ctx.strokeStyle = COLOR_VIB;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(px, py, arcR, Math.PI / 2 - maxSwing, Math.PI / 2 + maxSwing);
+        ctx.stroke();
+
+        const aLeft = Math.PI / 2 + maxSwing;
+        const aRight = Math.PI / 2 - maxSwing;
+        drawArrowHead(px + arcR * Math.cos(aLeft), py + arcR * Math.sin(aLeft), aLeft + Math.PI / 2, 10, COLOR_VIB);
+        drawArrowHead(px + arcR * Math.cos(aRight), py + arcR * Math.sin(aRight), aRight - Math.PI / 2, 10, COLOR_VIB);
+        ctx.shadowBlur = 0;
+
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(bobX, bobY);
+        ctx.stroke();
+
+        const bobGrad = ctx.createRadialGradient(bobX - 6, bobY - 6, 3, bobX, bobY, 22);
+        bobGrad.addColorStop(0, "#f3e8ff");
+        bobGrad.addColorStop(0.5, COLOR_VIB);
+        bobGrad.addColorStop(1, "#6b21a8");
+        ctx.fillStyle = bobGrad;
+        ctx.beginPath();
+        ctx.arc(bobX, bobY, 21, 0, Math.PI * 2);
+        ctx.fill();
+
+        const sx0 = w * 0.60;
+        const sx1 = w * 0.90;
+        const sy = h * 0.52;
+        const amp = 34 * Math.sin(state.simTime * 8.5);
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.beginPath();
+        ctx.arc(sx0, sy, 7, 0, Math.PI * 2);
+        ctx.arc(sx1, sy, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(sx0, sy);
+        ctx.lineTo(sx1, sy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.shadowColor = COLOR_VIB;
+        ctx.shadowBlur = 12;
+        ctx.strokeStyle = COLOR_VIB;
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const u = i / 40;
+          const x = sx0 + u * (sx1 - sx0);
+          const y = sy + Math.sin(u * Math.PI) * amp;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        const midX = (sx0 + sx1) / 2;
+        drawArrowHead(midX, sy - 44, -Math.PI / 2, 8, COLOR_VIB);
+        drawArrowHead(midX, sy + 44, Math.PI / 2, 8, COLOR_VIB);
+
+        ctx.restore();
+
+        placeLabel(lblPendulum, px, py + ropeLen + 66, true);
+        placeLabel(lblString, (sx0 + sx1) / 2, sy + 72, true);
+
+        return { swingAngle };
+      }
+
+      function updateLegendAndHud(extra = {}) {
+        if (state.mode === "both") {
+          stageLegend.innerHTML = `
+            <div class="legend-item"><span class="legend-swatch swatch-rot"></span><span style="color:#aef7ff;">الأزرق السماوي (↻): دوران الأرض حول محور يمرّ بها (حركة دورانية)</span></div>
+            <div class="legend-item"><span class="legend-swatch swatch-orb"></span><span style="color:#ffd1dc;">الأحمر المرجاني (➔): حركة الأرض حول الشمس (نموذج مبسط كحركة دائرية)</span></div>
+          `;
+        } else if (state.mode === "translational") {
+          stageLegend.innerHTML = `
+            <div class="legend-item"><span class="legend-swatch swatch-trans"></span><span style="color:#bbf7d0;">الأخضر (➔): الحركة الانتقالية — انتقال الجسم نفسه من موقع إلى آخر</span></div>
+          `;
+        } else if (state.mode === "revolution") {
+          stageLegend.innerHTML = `
+            <div class="legend-item"><span class="legend-swatch swatch-orb"></span><span style="color:#ffd1dc;">الأحمر المرجاني (➔): مدار الأرض الفعلي إهليلجي قريب من الدائرة، ويُدرَس مبسطاً كحركة دائرية</span></div>
+          `;
+        } else if (state.mode === "rotation") {
+          stageLegend.innerHTML = `
+            <div class="legend-item"><span class="legend-swatch swatch-rot"></span><span style="color:#aef7ff;">الأزرق السماوي (↻): الحركة الدورانية — دوران الجسم حول محور يمرّ به</span></div>
+          `;
+        } else {
+          stageLegend.innerHTML = `
+            <div class="legend-item"><span class="legend-swatch swatch-vib"></span><span style="color:#f3e8ff;">البنفسجي (⇄): الحركة الاهتزازية — ذهاباً وإياباً حول موضع الاتزان</span></div>
+          `;
+        }
+
+        if (state.mode === "translational") {
+          const pct = Math.round((extra.progress || 0) * 100);
+          stageHud.innerHTML = `
+            <div class="hud-row"><span class="hud-label">نوع الحركة:</span><span class="hud-val" style="color:#4ade80;">انتقالية</span></div>
+            <div class="hud-row"><span class="hud-label">التغيّر:</span><span class="hud-val">انتقال الجسم من (أ) إلى (ب)</span></div>
+            <div class="hud-row"><span class="hud-label">تقدّم الجسم:</span><span class="hud-val">${toArabicDigits(pct)}٪</span></div>
+          `;
+        } else if (state.mode === "vibrational") {
+          const dir = (extra.swingAngle || 0) >= 0 ? "يميناً ⬅️" : "يساراً ➡️";
+          stageHud.innerHTML = `
+            <div class="hud-row"><span class="hud-label">نوع الحركة:</span><span class="hud-val" style="color:#c084fc;">اهتزازية</span></div>
+            <div class="hud-row"><span class="hud-label">اتجاه الاهتزاز:</span><span class="hud-val">${dir}</span></div>
+            <div class="hud-row"><span class="hud-label">المرجع:</span><span class="hud-val">حول موضع الاتزان</span></div>
+          `;
+        } else {
+          const normOrbit = (((-state.orbitAngle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          const dayOfYear = Math.floor((normOrbit / (Math.PI * 2)) * 365) + 1;
+          let seasonText = "الربيع 🌸";
+          if (normOrbit < Math.PI * 0.25 || normOrbit >= Math.PI * 1.75) seasonText = "الشتاء ❄️";
+          else if (normOrbit < Math.PI * 0.75) seasonText = "الربيع 🌸";
+          else if (normOrbit < Math.PI * 1.25) seasonText = "الصيف ☀️";
+          else seasonText = "الخريف 🍂";
+
+          const lightAng = extra.lightAngle || 0;
+          const isDay = Math.sin(state.spinAngle) * Math.cos(lightAng - AXIAL_TILT) >= 0;
+          const dayHtml = isDay
+            ? `<span class="hud-pill pill-day">☀️ نهار</span>`
+            : `<span class="hud-pill pill-night">🌙 ليل</span>`;
+
+          stageHud.innerHTML = `
+            <div class="hud-row"><span class="hud-label">نقطة الراصد:</span>${dayHtml}</div>
+            <div class="hud-row"><span class="hud-label">اليوم في السنة:</span><span class="hud-val">${toArabicDigits(dayOfYear)} / ٣٦٥</span></div>
+            <div class="hud-row"><span class="hud-label">دورات المحور:</span><span class="hud-val">${toArabicDigits(state.totalSpins)} دورة</span></div>
+            <div class="hud-row"><span class="hud-label">الفصل التقريبي:</span><span class="hud-val">${seasonText}</span></div>
+          `;
+        }
+      }
+
+      function render(now) {
+        const dt = Math.min(0.05, (now - state.lastTime) / 1000);
+        state.lastTime = now;
+
+        if (state.playing) {
+          state.simTime += dt * state.speed;
+          const prevSpinTurns = Math.floor(state.spinAngle / (Math.PI * 2));
+          const spinSpeed = state.mode === "revolution" ? 0.55 : 1.75;
+          state.spinAngle += dt * spinSpeed * state.speed;
+          const nextSpinTurns = Math.floor(state.spinAngle / (Math.PI * 2));
+          if (nextSpinTurns > prevSpinTurns) {
+            state.totalSpins += nextSpinTurns - prevSpinTurns;
+          }
+
+          if (state.mode === "both" || state.mode === "revolution") {
+            const orbitSpeed = state.mode === "revolution" ? 0.38 : 0.24;
+            state.orbitAngle -= dt * orbitSpeed * state.speed;
+          }
+        }
+
+        const w = state.width;
+        const h = state.height;
+        ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+
+        ctx.clearRect(0, 0, w, h);
+        stars.forEach((s) => {
+          const twinkle = 0.45 + 0.55 * Math.sin(now * 0.002 + s.phase);
+          ctx.fillStyle = `rgba(226, 232, 240, ${twinkle * 0.7})`;
+          ctx.beginPath();
+          ctx.arc(s.rx * w, s.ry * h, s.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        hideAllLabels();
+        let hudExtra = {};
+
+        if (state.mode === "translational") {
+          hudExtra = drawTranslationalScene(w, h);
+        } else if (state.mode === "vibrational") {
+          hudExtra = drawVibrationalScene(w, h);
+        } else if (state.mode === "rotation") {
+          hudExtra = { lightAngle: 0 };
+          const earthX = w * 0.28;
+          const earthY = h * 0.52;
+          const earthR = Math.min(w * 0.12, h * 0.21);
+
+          const sunX = w * 0.53;
+          const sunY = h * 0.52;
+          const sunR = Math.min(w, h) * 0.07;
+
+          ctx.save();
+          ctx.strokeStyle = "rgba(255, 209, 102, 0.38)";
+          ctx.lineWidth = 2.2;
+          ctx.setLineDash([7, 7]);
+          for (let i = -2; i <= 2; i++) {
+            const ry = sunY + i * earthR * 0.4;
+            ctx.beginPath();
+            ctx.moveTo(sunX - sunR * 1.15, ry);
+            ctx.lineTo(earthX + earthR * 1.15, ry);
+            ctx.stroke();
+            drawArrowHead(earthX + earthR * 1.15, ry, Math.PI, 7.5, "rgba(255, 209, 102, 0.65)");
+          }
+          ctx.restore();
+
+          drawSun(sunX, sunY, sunR);
+          drawEarthSystem(earthX, earthY, earthR, 0, state.spinAngle, {
+            showRotationArrow: true,
+            showAxis: true,
+            arrowScale: 1.15,
+            showObserver: true
+          });
+
+          const fanX = w * 0.79;
+          const fanY = h * 0.54;
+          const fanR = Math.min(w * 0.11, h * 0.21);
+          drawSpinningFan(fanX, fanY, fanR, state.simTime * 2.8);
+
+          placeLabel(lblSun, sunX, sunY + sunR + 18, true);
+          placeLabel(lblEarth, earthX, earthY + earthR + 26, true);
+          placeLabel(lblRotArrow, earthX, earthY + earthR * 0.85, true);
+          placeLabel(lblNorthPole, earthX + Math.sin(AXIAL_TILT) * earthR * 1.6, earthY - Math.cos(AXIAL_TILT) * earthR * 1.6 - 16, true);
+          placeLabel(lblFan, fanX, fanY + fanR * 1.48 + 20, true);
+          insetCaption.style.display = "none";
+        } else {
+          const cx = w * 0.52;
+          const cy = h * 0.51;
+          const orbitR = Math.min(w * 0.27, h * 0.34);
+          const rx = orbitR;
+          const ry = orbitR;
+          const sunR = Math.min(w, h) * 0.085;
+          const earthR = state.mode === "revolution" ? Math.min(w, h) * 0.056 : Math.min(w, h) * 0.066;
+
+          const ex = cx + rx * Math.cos(state.orbitAngle);
+          const ey = cy + ry * Math.sin(state.orbitAngle);
+          const lightAngle = Math.atan2(cy - ey, cx - ex);
+          hudExtra = { lightAngle };
+
+          drawOrbitPath(cx, cy, rx, ry, state.orbitAngle);
+          drawSun(cx, cy, sunR);
+          drawEarthSystem(ex, ey, earthR, lightAngle, state.spinAngle, {
+            showRotationArrow: state.mode === "both",
+            showAxis: true,
+            arrowScale: state.mode === "both" ? 1.0 : 0.75,
+            showObserver: true
+          });
+
+          drawInsetLens(lightAngle);
+
+          const orbLblAng = state.orbitAngle - 0.38;
+          const orbLblX = cx + (rx + 28) * Math.cos(orbLblAng);
+          const orbLblY = cy + (ry + 24) * Math.sin(orbLblAng);
+
+          placeLabel(lblSun, cx, cy + sunR + 18, true);
+          placeLabel(lblEarth, ex, ey + earthR + 22, true);
+          placeLabel(lblRotArrow, ex, ey - earthR * 1.55 - 12, state.mode === "both");
+          placeLabel(lblOrbArrow, orbLblX, orbLblY, true);
+
+          const showS = state.showSeasons && state.showLabels;
+          placeLabel(lblSpring, cx, cy - ry - 20, showS);
+          placeLabel(lblSummer, cx - rx - 38, cy, showS);
+          placeLabel(lblAutumn, cx, cy + ry + 22, showS);
+          placeLabel(lblWinter, cx + rx + 38, cy, showS);
+        }
+
+        updateLegendAndHud(hudExtra);
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+
+      // أسئلة الاكتشاف عند إيقاف المحاكاة في أي موضع
+      const discoveryPrompts = {
+        both: [
+          {
+            q: "١. لاحظ الأرض عند توقفها في هذا الموضع: هل تدور حول نفسها، أم تنتقل حول الشمس، أم تفعل الأمرين معاً؟",
+            options: [
+              "تدور حول نفسها فقط",
+              "تنتقل حول الشمس فقط",
+              "تفعل الأمرين معاً (دوران حول محورها + انتقال حول الشمس)"
+            ],
+            correct: 2,
+            ok: "أحسنت الاكتشاف! الأرض تدور حول محور يمرّ بها (دورانية) وتتحرك حول الشمس في الوقت نفسه.",
+            no: "أعد الملاحظة أو استأنف الحركة للحظة: لاحظ القارات والراصد تدور حول المحور، والكرة كلها تتحرك حول الشمس!"
+          },
+          {
+            q: "٢. حدّد من الرسم: أين يمرّ محور الدوران، وأين يقع مركز مسارها حول الشمس؟",
+            options: [
+              "محور الدوران يمرّ داخل الأرض، ومركز المسار حول الشمس يقع عند الشمس",
+              "محور الدوران يقع عند الشمس، ومركز المسار يمرّ داخل الأرض",
+              "لا يوجد محور يمرّ بالأرض"
+            ],
+            correct: 0,
+            ok: "دقيق! المحور المائل يمرّ داخل الأرض (حركة دورانية)، أما الشمس فهي مركز المسار الذي تدور حوله.",
+            no: "لاحظ الخط الأزرق المتقطع المارّ بقطبي الأرض، وموقع الشمس داخل المسار الأحمر."
+          }
+        ],
+        translational: [
+          {
+            q: "١. توقفت السيارة والكرة هنا. ما الذي تغيّر مقارنةً بالموقع السابق (أ)؟",
+            options: [
+              "انتقل الجسم نفسه بكامله من الموقع (أ) إلى موضع جديد",
+              "دار الجسم حول نفسه في مكانه فقط",
+              "تأرجح الجسم ذهاباً وإياباً حول موضع واحد"
+            ],
+            correct: 0,
+            ok: "ممتاز! هذا جوهر الحركة الانتقالية: انتقال الجسم نفسه من موقع إلى آخر.",
+            no: "قارن بين الرسم المتقطع عند الموقع (أ) ومكان السيارة/الكرة الآن!"
+          },
+          {
+            q: "٢. ماذا يبيّن المثالان معاً عن مسار الحركة الانتقالية؟",
+            options: [
+              "يمكن أن يكون مسارها مستقيماً (السيارة) أو منحنياً (الكرة)",
+              "لا تكون الحركة الانتقالية إلا في خط مستقيم دائماً"
+            ],
+            correct: 0,
+            ok: "رائع! سواء تحرك الجسم في مسار مستقيم أو منحنٍ، ما دام ينتقل من موقع إلى آخر فحركته انتقالية.",
+            no: "انظر إلى مسار السيارة المستقيم في الأسفل ومسار الكرة المنحني في الأعلى!"
+          }
+        ],
+        revolution: [
+          {
+            q: "١. توقفت الأرض عند هذا الموضع. ما الوصف العلمي الأدق لمدار الأرض حول الشمس؟",
+            options: [
+              "مدار إهليلجي قريب من الدائرة، ونُدرّسه هنا بصورة مبسطة كحركة دائرية",
+              "دائرة كاملة ثابتة تماماً لا تتغير فيها المسافة عن الشمس إطلاقاً"
+            ],
+            correct: 0,
+            ok: "ممتاز يا بطل! مدار الأرض الحقيقي إهليلجي قريب من الدائرة، وللتبسيط في الصف السادس ندرسه كحركة دائرية.",
+            no: "تذكّر الدقة العلمية: المدار إهليلجي قريب من الدائرة، لذلك تتغير المسافة قليلاً خلال السنة."
+          },
+          {
+            q: "٢. ما السبب العلمي الدقيق لحدوث الفصول الأربعة؟",
+            options: [
+              "ميل محور الأرض وثبات اتجاه ميله تقريباً أثناء دورانها حول الشمس (فتتغير زاوية سقوط الأشعة وطول النهار)",
+              "توقف الأرض عن الدوران حول نفسها في الصيف والشتاء"
+            ],
+            correct: 0,
+            ok: "إجابة علمية دقيقة ١٠٠٪! ميل المحور وثبات اتجاه ميله يغيّران زاوية سقوط الأشعة وطول النهار.",
+            no: "لاحظ محور الأرض المائل (٢٣.٥°) وثبات اتجاه ميله في جميع المواضع حول الشمس."
+          }
+        ],
+        rotation: [
+          {
+            q: "١. انظر إلى الأرض والمروحة عند توقفهما: أين يمرّ محور الحركة في كليهما؟",
+            options: [
+              "يمرّ المحور داخل الجسم نفسه، وتدور نقاطه حول هذا المحور",
+              "يقع المحور بعيداً خارج الجسم"
+            ],
+            correct: 0,
+            ok: "أحسنت! هذا هو تعريف الحركة الدورانية: حركة الجسم حول محور يمرّ به.",
+            no: "راقب الخط المتقطع في الأرض والمركز الدائري في وسط المروحة."
+          },
+          {
+            q: "٢. هل يمكن لجسم يتحرك حركة دورانية (كالأرض أو عجلة الدراجة) أن ينتقل من موقعه أيضاً؟",
+            options: [
+              "نعم، يمكن أن يجمع الجسم بين الدوران حول محوره والانتقال من موقع إلى آخر",
+              "لا، أي جسم يدور حول محوره لا ينتقل أبداً"
+            ],
+            correct: 0,
+            ok: "ممتاز! الأرض تدور حول محورها وتتحرك حول الشمس، وعجلة الدراجة تدور حول محورها وتنتقل للأمام!",
+            no: "فكّر في عجلة الدراجة أثناء سيرها أو في الأرض نفسها!"
+          }
+        ],
+        vibrational: [
+          {
+            q: "١. توقف البندول والوتر في هذه اللحظة. حول أي موضع يتحركان ذهاباً وإياباً؟",
+            options: [
+              "حول موضع الاتزان (الخط المتقطع في المنتصف) بصورة متكررة",
+              "في مسار دائري حول مركز بعيد"
+            ],
+            correct: 0,
+            ok: "أحسنت! الحركة الاهتزازية هي حركة الجسم ذهاباً وإياباً حول موضع الاتزان بصورة متكررة.",
+            no: "انظر إلى الخط المتقطع في وسط حركة البندول ووسط الوتر."
+          },
+          {
+            q: "٢. هل يغادر البندول أو الوتر مكانه وينتقل إلى موقع جديد بعيد مثل السيارة؟",
+            options: [
+              "لا، بل يتكرر ذهابه وإيابه حول موضع اتزانه",
+              "نعم، ينتقل في خط مستقيم ولا يعود"
+            ],
+            correct: 0,
+            ok: "صحيح! يتأرجح حول موضع الاتزان نفسه ذهاباً وإياباً.",
+            no: "راقب القوس البنفسجي ذهاباً وإياباً (⇄) حول الخط الأوسط."
+          }
+        ]
+      };
+
+      function openDiscoveryPanel() {
+        state.playing = false;
+        playPauseBtn.textContent = "▶️ تشغيل";
+
+        const items = discoveryPrompts[state.mode] || discoveryPrompts.both;
+        discoveryQuestionsGrid.innerHTML = "";
+        items.forEach((item) => {
+          const box = document.createElement("div");
+          box.className = "disc-q-box";
+          const qEl = document.createElement("div");
+          qEl.className = "disc-q-text";
+          qEl.textContent = item.q;
+
+          const optsWrap = document.createElement("div");
+          optsWrap.className = "disc-opts";
+
+          const fbEl = document.createElement("div");
+          fbEl.className = "disc-feedback";
+
+          item.options.forEach((optTxt, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "disc-opt-btn";
+            btn.textContent = optTxt;
+            btn.addEventListener("click", () => {
+              const all = optsWrap.querySelectorAll(".disc-opt-btn");
+              all.forEach((b) => (b.disabled = true));
+              if (idx === item.correct) {
+                btn.classList.add("correct");
+                fbEl.style.color = "#4ade80";
+                fbEl.textContent = "✅ " + item.ok;
+              } else {
+                btn.classList.add("wrong");
+                all[item.correct].classList.add("correct");
+                fbEl.style.color = "#fca5a5";
+                fbEl.textContent = "❌ " + item.no;
+              }
+            });
+            optsWrap.appendChild(btn);
+          });
+
+          box.appendChild(qEl);
+          box.appendChild(optsWrap);
+          box.appendChild(fbEl);
+          discoveryQuestionsGrid.appendChild(box);
+        });
+
+        discoveryPanel.classList.add("open");
+      }
+
+      discoverBtn.addEventListener("click", openDiscoveryPanel);
+      resumeFromDiscBtn.addEventListener("click", () => {
+        discoveryPanel.classList.remove("open");
+        state.playing = true;
+        playPauseBtn.textContent = "⏸️ إيقاف مؤقت";
+      });
+      closeDiscBtn.addEventListener("click", () => {
+        discoveryPanel.classList.remove("open");
+      });
+
+      function setMode(newMode) {
+        state.mode = newMode;
+        modeButtons.forEach((b) => b.classList.toggle("active", b.dataset.mode === newMode));
+        motionCards.forEach((c) => c.classList.toggle("active-card", c.dataset.target === newMode));
+        if (discoveryPanel.classList.contains("open")) {
+          openDiscoveryPanel();
+        }
+      }
+
+      modeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => setMode(btn.dataset.mode));
+      });
+
+      motionCards.forEach((card) => {
+        card.addEventListener("click", () => setMode(card.dataset.target));
+      });
+
+      playPauseBtn.addEventListener("click", () => {
+        state.playing = !state.playing;
+        playPauseBtn.textContent = state.playing ? "⏸️ إيقاف مؤقت" : "▶️ تشغيل";
+      });
+
+      resetBtn.addEventListener("click", () => {
+        state.orbitAngle = -Math.PI * 0.18;
+        state.spinAngle = 0;
+        state.simTime = 0;
+        state.totalSpins = 0;
+        state.playing = true;
+        playPauseBtn.textContent = "⏸️ إيقاف مؤقت";
+        discoveryPanel.classList.remove("open");
+      });
+
+      speedSelect.addEventListener("change", (e) => {
+        state.speed = parseFloat(e.target.value);
+      });
+
+      toggleLabelsBtn.addEventListener("click", () => {
+        state.showLabels = !state.showLabels;
+        toggleLabelsBtn.classList.toggle("on", state.showLabels);
+      });
+
+      toggleInsetBtn.addEventListener("click", () => {
+        state.showInset = !state.showInset;
+        toggleInsetBtn.classList.toggle("on", state.showInset);
+      });
+
+      toggleSeasonsBtn.addEventListener("click", () => {
+        state.showSeasons = !state.showSeasons;
+        toggleSeasonsBtn.classList.toggle("on", state.showSeasons);
+      });
+
+      fullscreenBtn.addEventListener("click", async () => {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen().catch(() => {});
+          fullscreenBtn.textContent = "🗗 خروج من ملء الشاشة";
+        } else {
+          await document.exitFullscreen().catch(() => {});
+          fullscreenBtn.textContent = "⛶ ملء الشاشة";
+        }
+      });
+
+      // تحدي أبطال الصف السادس (٧ أسئلة + نتيجة واضحة + زر إعادة المحاولة)
+      const quizData = [
+        {
+          q: "١. ما الفرق الأساسي بين الحركة الدورانية والحركة الدائرية؟",
+          options: [
+            "في الدورانية يدور الجسم حول محور يمرّ به، أما الدائرية فتصف مساراً دائرياً حول مركز يقع خارج الجسم",
+            "لا يوجد أي فرق بينهما؛ كلاهما حركة في خط مستقيم",
+            "في الدورانية لا توجد أي نقطة تدور، أما الدائرية فتهتز ذهاباً وإياباً"
+          ],
+          correct: 0,
+          ok: "ممتاز! هذا هو المفتاح الأهم: الدورانية حول محور يمرّ بالجسم، والدائرية وصف لمسار دائري حول مركز.",
+          no: "انتبه جيداً: الدورانية حول محور يمرّ بالجسم نفسه، أما الدائرية فوصف لمسار دائري حول مركز خارجه."
+        },
+        {
+          q: "٢. ما الوصف العلمي الدقيق لحركة الأرض حول الشمس؟",
+          options: [
+            "تتحرك في مدار إهليلجي قريب من الدائرة، وتُدرَس هنا بصورة مبسطة كحركة دائرية",
+            "تتحرك في خط مستقيم لا يعود أبداً",
+            "تتحرك حركة اهتزازية للأعلى والأسفل فقط"
+          ],
+          correct: 0,
+          ok: "إجابة علمية دقيقة! مدار الأرض إهليلجي قريب من الدائرة وتُدرَس حركتها مبسطةً كحركة دائرية.",
+          no: "تذكّر: المدار الحقيقي إهليلجي (بيضاوي) قريب جداً من الدائرة، ونبسطه في الصف السادس كحركة دائرية."
+        },
+        {
+          q: "٣. لماذا تحدث الفصول الأربعة على سطح الأرض؟",
+          options: [
+            "بسبب ميل محور الأرض وثبات اتجاه ميله تقريباً أثناء دورانها حول الشمس، مما يغيّر زاوية سقوط الأشعة وطول النهار",
+            "لأن الأرض تدور حول محورها كل ٢٤ ساعة فقط",
+            "لأن الشمس تدور حول الأرض"
+          ],
+          correct: 0,
+          ok: "أبدعت! ميل محور الأرض وثبات اتجاه ميله يغيّران زاوية سقوط أشعة الشمس وطول النهار فتتكون الفصول.",
+          no: "حركة الأرض حول الشمس وحدها لا تكفي؛ السبب هو ميل محور الأرض وثبات اتجاه ميله تقريباً."
+        },
+        {
+          q: "٤. أي العبارات الآتية تصف الحركة الانتقالية بشكل صحيح؟",
+          options: [
+            "انتقال الجسم نفسه من موقع إلى آخر على مسار مستقيم أو منحنٍ",
+            "حركة الجسم ذهاباً وإياباً حول موضع الاتزان فقط",
+            "بقاء الجسم في موضع واحد دون تغيير موقعه"
+          ],
+          correct: 0,
+          ok: "أحسنت يا بطل! الحركة الانتقالية هي انتقال الجسم من موقع إلى آخر كحركة السيارة أو الكرة.",
+          no: "تذكّر مشهد السيارة والكرة: الجسم نفسه ينتقل من الموقع (أ) إلى موقع آخر."
+        },
+        {
+          q: "٥. عجلة الدراجة أثناء سيرها على الطريق تُعدّ مثالاً على:",
+          options: [
+            "اجتماع الحركة الدورانية (حول محورها) والحركة الانتقالية (تنتقل للأمام) معاً",
+            "الحركة الاهتزازية فقط",
+            "السكون التام"
+          ],
+          correct: 0,
+          ok: "رائع! قد يجمع الجسم بين الدوران حول محوره والانتقال من موقعه في الوقت نفسه.",
+          no: "فكّر في العجلة: نقاطها تدور حول محور العجلة (دورانية) والعجلة كلها تتقدم للأمام (انتقالية)."
+        },
+        {
+          q: "٦. حركة الجسم ذهاباً وإياباً حول موضع الاتزان بصورة متكررة تُسمّى:",
+          options: ["الحركة الدورانية", "الحركة الدائرية", "الحركة الاهتزازية"],
+          correct: 2,
+          ok: "ممتاز! مثل البندول والأرجوحة والوتر المشدود.",
+          no: "الذهاب والإياب المتكرر حول موضع الاتزان هو الحركة الاهتزازية."
+        },
+        {
+          q: "٧. ماذا ينتج عن دوران الأرض حول محورها (الحركة الدورانية) كل ٢٤ ساعة؟",
+          options: ["تعاقب الليل والنهار", "تعاقب الفصول الأربعة", "خسوف القمر"],
+          correct: 0,
+          ok: "أحسنت! دوران الأرض حول محورها يسبب تعاقب الليل والنهار.",
+          no: "راجع مشهد العدسة المكبّرة: الوجه المقابل للشمس نهار والآخر ليل."
+        }
+      ];
+
+      let quizIdx = 0;
+      let quizScore = 0;
+      const quizModal = document.getElementById("quizModal");
+      const openQuizBtn = document.getElementById("openQuizBtn");
+      const closeQuizBtn = document.getElementById("closeQuizBtn");
+      const quizQuestion = document.getElementById("quizQuestion");
+      const quizOptions = document.getElementById("quizOptions");
+      const quizFeedback = document.getElementById("quizFeedback");
+      const quizScoreEl = document.getElementById("quizScore");
+      const quizResultBox = document.getElementById("quizResultBox");
+      const quizResultScore = document.getElementById("quizResultScore");
+      const quizResultMsg = document.getElementById("quizResultMsg");
+      const nextQuestionBtn = document.getElementById("nextQuestionBtn");
+      const retryQuizBtn = document.getElementById("retryQuizBtn");
+
+      function loadQuizQuestion() {
+        const item = quizData[quizIdx];
+        quizQuestion.style.display = "block";
+        quizOptions.style.display = "flex";
+        quizFeedback.style.display = "block";
+        quizResultBox.classList.remove("show");
+        retryQuizBtn.style.display = "none";
+
+        quizQuestion.textContent = item.q;
+        quizFeedback.textContent = "";
+        nextQuestionBtn.style.display = "none";
+        quizOptions.innerHTML = "";
+        quizScoreEl.textContent = `النتيجة: ${toArabicDigits(quizScore)} / ${toArabicDigits(quizData.length)}`;
+
+        item.options.forEach((optText, idx) => {
+          const b = document.createElement("button");
+          b.className = "quiz-opt";
+          b.textContent = optText;
+          b.addEventListener("click", () => {
+            const all = quizOptions.querySelectorAll(".quiz-opt");
+            all.forEach((el) => (el.disabled = true));
+            if (idx === item.correct) {
+              b.classList.add("correct");
+              quizScore++;
+              quizFeedback.style.color = "#4ade80";
+              quizFeedback.textContent = "✅ " + item.ok;
+            } else {
+              b.classList.add("wrong");
+              all[item.correct].classList.add("correct");
+              quizFeedback.style.color = "#fca5a5";
+              quizFeedback.textContent = "❌ " + item.no;
+            }
+            quizScoreEl.textContent = `النتيجة: ${toArabicDigits(quizScore)} / ${toArabicDigits(quizData.length)}`;
+            nextQuestionBtn.textContent =
+              quizIdx < quizData.length - 1 ? "السؤال التالي ⬅️" : "🏁 عرض النتيجة النهائية";
+            nextQuestionBtn.style.display = "inline-flex";
+          });
+          quizOptions.appendChild(b);
+        });
+      }
+
+      function startQuiz() {
+        quizIdx = 0;
+        quizScore = 0;
+        quizModal.classList.add("open");
+        loadQuizQuestion();
+      }
+
+      openQuizBtn.addEventListener("click", startQuiz);
+      retryQuizBtn.addEventListener("click", startQuiz);
+
+      closeQuizBtn.addEventListener("click", () => {
+        quizModal.classList.remove("open");
+      });
+
+      nextQuestionBtn.addEventListener("click", () => {
+        if (quizIdx < quizData.length - 1) {
+          quizIdx++;
+          loadQuizQuestion();
+        } else {
+          quizQuestion.style.display = "none";
+          quizOptions.style.display = "none";
+          quizFeedback.style.display = "none";
+          nextQuestionBtn.style.display = "none";
+
+          const pct = Math.round((quizScore / quizData.length) * 100);
+          quizResultScore.textContent = `🏆 ${toArabicDigits(quizScore)} / ${toArabicDigits(quizData.length)} (${toArabicDigits(pct)}٪)`;
+          quizResultMsg.textContent =
+            quizScore === quizData.length
+              ? "ممتاز جداً يا أبطال السادس في مدرسة ذكور طمون الأساسية العليا! أتقنتم الفرق بين أشكال الحركة بدقة علمية رائعة 👏"
+              : quizScore >= 5
+              ? "أداء رائع! يمكنكم مراجعة السؤال الذي فاتكم وإعادة المحاولة للوصول إلى الدرجة الكاملة."
+              : "محاولة جيدة! استعملوا زر «🔎 أوقف واسأل الطلاب» في المحاكاة ثم أعيدوا المحاولة.";
+          quizResultBox.classList.add("show");
+          retryQuizBtn.style.display = "inline-flex";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
